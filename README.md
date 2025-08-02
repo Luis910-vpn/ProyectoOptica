@@ -1,0 +1,2 @@
+Aplicación desarrollada en .NET con SQL Server que permite realizar operaciones CRUD de clientes y productos, además de registrar ventas.
+La idea nació durante una visita a una óptica, donde observé que el historial del cliente se gestionaba en papel, lo que dificultaba y ralentizaba la atención. Este proyecto busca digitalizar estos procesos básicos para agilizar la gestión comercial y mejorar la experiencia del cliente.
