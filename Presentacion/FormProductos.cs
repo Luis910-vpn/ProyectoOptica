@@ -40,6 +40,31 @@ namespace Presentacion
                 return;
             }
 
+            // Validación de campo Stock
+            int stock = 0;
+
+            try
+            {
+                stock = int.Parse(tbStock.Text);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("El stock debe ser un número entero.");
+                return;
+            }
+
+            decimal precio = 0;
+
+            try
+            {
+                precio = decimal.Parse(tbPrecio.Text);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("El precio debe ser un decimal o entero");
+                return;
+            }
+
             Producto producto = new Producto()
             {
                 Nombre = tbNombre.Text,

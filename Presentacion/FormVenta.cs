@@ -20,6 +20,7 @@ namespace Presentacion
             InitializeComponent();
             MostrarVentas(nVenta.ListarTodo());
             MostrarClientesComboBox(nVenta.ListarClientesComboBox());
+            
         }
         private void MostrarClientesComboBox(List<Cliente> clientes)
         {
@@ -73,5 +74,8 @@ namespace Presentacion
         {
             MostrarVentas(nVenta.ListarTodo());
         }
+
+       
+        
     }
 }

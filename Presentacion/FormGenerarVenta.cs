@@ -10,6 +10,9 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using Datos;
 using Negocio;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+using System.IO;
 
 namespace Presentacion
 {
@@ -123,12 +126,59 @@ namespace Presentacion
                 DetalleVenta = carritoTemporal
             };
 
+            DialogResult dialog = MessageBox.Show("¿Desea guardar como PDF?", "Confirmación", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (dialog.Equals(DialogResult.Yes))
+            {
+                SaveFileDialog saveFileDialog = new SaveFileDialog();
+                saveFileDialog.Filter = "PDF Files|*.pdf";
+                saveFileDialog.Title = "Guardar Boleta";
+                saveFileDialog.FileName = "Boleta_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".pdf";
+
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    Document doc = new Document(PageSize.A4);
+                    PdfWriter.GetInstance(doc, new FileStream(saveFileDialog.FileName, FileMode.Create));
+                    doc.Open();
+
+                    // Encabezado
+                    doc.Add(new Paragraph("Óptica Vision - Boleta de Venta"));
+                    doc.Add(new Paragraph("Fecha: " + dtpFechaVenta.Value.ToString()));
+                    doc.Add(new Paragraph("Cliente: " + cbClientes.Text));
+                    doc.Add(new Paragraph("------------------------------------------------------"));
+
+                    // Detalle de productos
+                    PdfPTable table = new PdfPTable(4);
+                    table.AddCell("Producto");
+                    table.AddCell("Cantidad");
+                    table.AddCell("Precio Unitario");
+                    table.AddCell("Subtotal");
+
+                    foreach (var item in carritoTemporal)
+                    {
+                        table.AddCell(item.ProductoID.ToString()); // Puedes mostrar nombre si lo tienes
+                        table.AddCell(item.Cantidad.ToString());
+                        table.AddCell(item.PrecioUnitario.ToString("F2"));
+                        table.AddCell((item.Cantidad * item.PrecioUnitario).ToString("F2"));
+                    }
+
+                    doc.Add(table);
+
+                    // Total
+                    doc.Add(new Paragraph("------------------------------------------------------"));
+                    doc.Add(new Paragraph("Total: S/ " + lblTotal.Text));
+
+                    doc.Close();
+                    MessageBox.Show("Boleta generada correctamente.");
+                }
+            }
+
             String mensaje = nVenta.Registrar(venta);
             MessageBox.Show(mensaje);
             carritoTemporal.Clear();
             MostrarDetalleVentaDataGrid(carritoTemporal);
             CalcularTotal();
 
+            
         }
 
         // Para cambiar el precio dinamicamente

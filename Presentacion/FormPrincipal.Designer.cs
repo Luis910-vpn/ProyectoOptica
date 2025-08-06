@@ -94,11 +94,11 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Arial", 18F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(82, 9);
+            this.label1.Location = new System.Drawing.Point(199, 9);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(520, 28);
+            this.label1.Size = new System.Drawing.Size(295, 28);
             this.label1.TabIndex = 4;
-            this.label1.Text = "BIENVENIDO A LA ÓPTICA \"NADA QUE VER\"";
+            this.label1.Text = "BIENVENIDO A \"OptiNet\"";
             // 
             // btnGenerarVenta
             // 
@@ -235,7 +235,7 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.label1);
             this.Name = "FormPrincipal";
-            this.Text = "FormPrincipal";
+            this.Text = "Menú";
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
